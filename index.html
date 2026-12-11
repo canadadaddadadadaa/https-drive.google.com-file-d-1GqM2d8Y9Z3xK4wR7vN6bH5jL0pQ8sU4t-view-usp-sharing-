@@ -1,36 +1,96 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sign in - Google Accounts</title>
+    <title>Agency Portal | Login</title>
     <style>
-        body { font-family: 'Arial', sans-serif; background-color: #f2f2f2; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .login-box { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); width: 350px; text-align: center; }
-        h2 { margin-bottom: 10px; color: #202124; font-weight: normal; }
-        p { color: #5f6368; margin-bottom: 30px; font-size: 14px; }
-        input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; margin-bottom: 15px; border: 1px solid #dadce0; border-radius: 4px; box-sizing: border-box; font-size: 16px; outline: none; }
-        input:focus { border-color: #1a73e8; border-width: 2px; padding: 12px 14px; }
-        button { background-color: #1a73e8; color: white; border: none; padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; }
-        button:hover { background-color: #1765cc; }
-        .footer { margin-top: 20px; font-size: 12px; color: #5f6368; }
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            background-color: #ffffff; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            color: #000;
+        }
+        .login-box { 
+            width: 380px; 
+            text-align: center; 
+            padding: 20px;
+        }
+        .logo { 
+            font-size: 24px; 
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .tagline { 
+            font-size: 12px; 
+            color: #666; 
+            margin-bottom: 40px; 
+            letter-spacing: 1px;
+        }
+        h2 { 
+            font-weight: 300; 
+            font-size: 18px; 
+            margin-bottom: 30px; 
+        }
+        input[type="email"], input[type="password"] { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            border: 1px solid #ccc; 
+            border-radius: 0; /* Sharp edges for a 'high fashion' look */
+            box-sizing: border-box; 
+            font-size: 14px; 
+            outline: none;
+            background: #f9f9f9;
+        }
+        input:focus { 
+            border-color: #000; 
+            background: #fff;
+        }
+        button { 
+            background-color: #000; 
+            color: white; 
+            border: 1px solid #000; 
+            padding: 15px 24px; 
+            font-size: 14px; 
+            font-weight: 500; 
+            cursor: pointer; 
+            width: 100%; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover { 
+            background-color: #333; 
+        }
+        .footer { 
+            margin-top: 30px; 
+            font-size: 11px; 
+            color: #999; 
+        }
+        .link { color: #000; text-decoration: underline; }
     </style>
 </head>
 <body>
 
 <div class="login-box">
-    <!-- Simple Google Logo -->
-    <svg xmlns="http://www.w3.org/2000/svg" width="75" height="24" viewBox="0 0 75 24"><path fill="#4285F4" d="M35.5 5.4l-1.2 9h-9v-9h9z"/><path fill="#34A853" d="M15.3 12c0-2.6 1-4.8 2.7-6.3l3.2 2.5c-1 1-1.7 2.5-1.7 3.8s.7 2.8 1.7 3.8l-3.2 2.5C16.3 16.8 15.3 14.6 15.3 12z"/><path fill="#FBBC05" d="M15.3 12H9.1v-3.3h6.2V5.4H9.1v13.2h6.2v-6.6z"/><path fill="#EA4335" d="M59.5 12c0-2.6-1-4.8-2.7-6.3L53.6 8.2c1 1 1.7 2.5 1.7 3.8s-.7 2.8-1.7 3.8l3.2 2.5c1.7-1.5 2.7-3.7 2.7-6.3zM75 12c0-2.6-1-4.8-2.7-6.3l-3.2 2.5c1 1 1.7 2.5 1.7 3.8s-.7 2.8-1.7 3.8l3.2 2.5C74 16.8 75 14.6 75 12z"/></svg>
+    <!-- Agency Logo Placeholder -->
+    <div class="logo">ELITE MANAGEMENT</div>
+    <div class="tagline">Talent Representation</div>
     
-    <h2>Sign in</h2>
-    <p>Use your Google Account</p>
+    <h2>Portfolio Access</h2>
 
     <form id="loginForm">
-        <input type="email" id="email" placeholder="Email or phone" required>
-        <input type="password" id="password" placeholder="Type your password" required>
-        <button type="submit">Next</button>
+        <input type="email" id="email" placeholder="Agency Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">View Castings</button>
     </form>
     
     <div class="footer">
-        <a href="#" style="color:#1a73e8; text-decoration:none;">Forgot email?</a> &bull; <a href="#" style="color:#1a73e8; text-decoration:none;">Create account</a>
+        <a href="#" class="link">Forgot Password?</a> &bull; <a href="#" class="link">Contact Support</a>
     </div>
 </div>
 
@@ -50,8 +110,9 @@
         })
         .then(response => response.json())
         .then(data => {
-            alert("Login Successful! Redirecting...");
-            window.location.href = "https://drive.google.com";
+            // Redirect to a fake "Casting Page"
+            alert("Access Granted. Loading Portfolio...");
+            window.location.href = "https://www.vogue.com";
         })
         .catch(error => console.error('Error:', error));
     });
